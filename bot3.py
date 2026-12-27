@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-# -*- coding: utf-8 -*-
 import html, json, os, re, shutil, subprocess, threading, time, traceback
 import urllib.request, urllib.parse
 
@@ -34,6 +33,7 @@ SPRIX_URL = "https://egy.app.spx-learning-square.com/login"
 QUREO_URL = "https://qureo.education/"
 DB_FILE = "database.json"
 FREE_TRIAL = 5
+PROXY = "http://41.65.71.143:1981"
 
 COURSES = {
     "java": {"title": "☕ جافا (Java)", "levels": 90, "mode": "qureo",
@@ -197,29 +197,29 @@ def apply_stealth(d):
     except Exception: pass
 
 def make_driver(headless=True, display=None):
-    # 1. حاول باستخدام undetected-chromedriver
     try:
         import undetected_chromedriver as uc
         opts = uc.ChromeOptions()
         args = ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
-                "--window-size=1280,900", "--lang=ar-EG"]
+                "--window-size=1280,900", "--lang=ar-EG",
+                f"--proxy-server={PROXY}"]
         for a in args: opts.add_argument(a)
         if headless: opts.add_argument("--headless=new")
         d = uc.Chrome(options=opts, version_main=None)
         d.set_page_load_timeout(60); d.implicitly_wait(0)
-        print("✅ undetected-chromedriver شغال", flush=True)
+        print("✅ undetected-chromedriver شغال (مع بروكسي)", flush=True)
         return d
     except Exception as e:
         print("⚠️ undetected-chromedriver فشل:", e, flush=True)
 
-    # 2. لو فشل، استخدم Selenium العادي
     chromium = find_chrome(); chromedriver = find_binary("chromedriver")
     if not chromium: raise RuntimeError("chromium مش متثبت")
     if not chromedriver: raise RuntimeError("chromedriver مش متثبت")
     opts = Options(); opts.binary_location = chromium
     args = ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
             "--window-size=1280,900", "--lang=ar-EG", "--disable-blink-features=AutomationControlled",
-            "--disable-features=IsolateOrigins,site-per-process", "--user-agent=" + UA]
+            "--disable-features=IsolateOrigins,site-per-process", "--user-agent=" + UA,
+            f"--proxy-server={PROXY}"]
     if headless: args.append("--headless=new")
     for a in args: opts.add_argument(a)
     try:
