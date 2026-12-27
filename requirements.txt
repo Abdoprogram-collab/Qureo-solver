@@ -1,3 +1,4 @@
 pyTelegramBotAPI
 selenium
+undetected-chromedriver
 google-generativeai
