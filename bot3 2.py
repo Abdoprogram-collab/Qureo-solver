@@ -18,7 +18,7 @@ except ImportError:
 # ============================================================
 # الإعدادات الأساسية
 # ============================================================
-TOKEN = os.getenv("BOT_TOKEN", "ضع_التوكن_الجديد_هنا")
+TOKEN = os.getenv("BOT_TOKEN", "9052387133:AAGymDF_ymSLwX3QO4kXqAFn9LINehuEaqg")
 OWNER_ID = 5816094514
 ADMIN_ID = OWNER_ID
 
@@ -258,7 +258,6 @@ def start_xvfb():
     if not xvfb: return None
     try:
         p = subprocess.Popen([xvfb, ":99", "-screen", "0", "1280x900x24"],
-يُرجى استخدام الرمز البرمجي بحذر.
 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(2); return p
 except Exception: return None
