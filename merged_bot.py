@@ -17,7 +17,7 @@ except ImportError:
 
 # ==================== الإعدادات الأساسية ====================
 TOKEN = "9052387133:AAEOR2ucWmrZYGvdERP-zEcPjdRpfDuho4A"
-GEMINI_KEY = "ضع_مفتاح_GEMINI_API_الخاص_بك_هنا"
+GEMINI_KEY = "AQ.Ab8RN6LIjlY1_QW_GMv2DpZm8i327cOcMEVhYgSXz9C7LUb0uA"
 
 OWNER_ID = 5816094514
 CHANNEL_USERNAME = "@BOTQUREO"
