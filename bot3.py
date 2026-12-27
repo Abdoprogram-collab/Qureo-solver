@@ -5,6 +5,7 @@ import urllib.request, urllib.parse
 import telebot
 from telebot import types
 import google.generativeai as genai
+import requests
 
 try:
     from selenium import webdriver
@@ -176,6 +177,16 @@ def find_chrome():
         p = find_binary(n)
         if p: return p
     return None
+
+def test_proxy(proxy_url, timeout=10):
+    try:
+        r = requests.get("https://api.ipify.org", proxies={"http": proxy_url, "https": proxy_url}, timeout=timeout)
+        if r.status_code == 200:
+            print(f"✅ البروكسي شغال! IP: {r.text}", flush=True)
+            return True
+    except Exception as e:
+        print(f"❌ البروكسي فشل: {e}", flush=True)
+    return False
 
 def ask_ai(prompt, timeout=30, tries=2):
     if not gemini_model:
@@ -518,6 +529,11 @@ def solve_course(code, password, course_key, progress, job, quota, chat_id):
     cap = min(int(cfg["levels"]), quota)
     driver = None; xvfb = None
     try:
+        progress("🔍 جاري اختبار البروكسي...", force=True)
+        if not test_proxy(PROXY):
+            stats["error"] = "البروكسي مش شغال أو بطيء جداً. جرب بروكسي تاني."
+            return stats
+
         progress("🌐 جاري فتح المنصة...", force=True)
         driver = make_driver(headless=True)
         goto_and_wait(driver, SPRIX_URL)
