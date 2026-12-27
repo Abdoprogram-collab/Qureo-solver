@@ -18,7 +18,7 @@ except ImportError:
     SELENIUM_OK = False
 
 # ============================================================
-TOKEN = "9052387133:AAGMhDF6wfcv8VOujeSsu354M2m5U82DFeA"
+TOKEN = "9052387133:AAEOR2ucWmrZYGvdERP-zEcPjdRpfDuho4A"
 OWNER_ID = 5816094514
 EXTRA_ADMIN = 0
 ADMIN_ID = OWNER_ID
