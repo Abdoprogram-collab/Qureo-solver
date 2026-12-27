@@ -16,7 +16,7 @@ except ImportError:
     SELENIUM_OK = False
 
 # ==================== الإعدادات الأساسية ====================
-TOKEN = "ضع_توكن_البوت_الجديد_هنا"
+TOKEN = "9052387133:AAEOR2ucWmrZYGvdERP-zEcPjdRpfDuho4A"
 GEMINI_KEY = "ضع_مفتاح_GEMINI_API_الخاص_بك_هنا"
 
 OWNER_ID = 5816094514
