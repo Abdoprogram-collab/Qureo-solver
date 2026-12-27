@@ -16,7 +16,7 @@ except ImportError:
     SELENIUM_OK = False
 
 # ==================== الإعدادات الأساسية ====================
-TOKEN = "9052387133:AAGYUs5bvZvFILYWqMiFaCdSZToKRolkSoM"
+TOKEN = "9052387133:AAHWxiz1VRj1biJ22zsyrWv8hVF-KOn5E5M"
 GEMINI_KEY = "AQ.Ab8RN6KaOQ8HlVnjwDGZNGGna2HFJlZ3GoVGcubdyla5vMUIOA"
 
 OWNER_ID = 5816094514
