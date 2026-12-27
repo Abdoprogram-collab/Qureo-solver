@@ -18,7 +18,7 @@ except ImportError:
 # ============================================================
 # الإعدادات الأساسية
 # ============================================================
-TOKEN = os.getenv("BOT_TOKEN", "9052387133:AAGymDF_ymSLwX3QO4kXqAFn9LINehuEaqg")
+TOKEN = "9052387133:AAGymDF_ymSLwX3QO4kXqAFn9LINehuEaqg"
 OWNER_ID = 5816094514
 ADMIN_ID = OWNER_ID
 
