@@ -34,7 +34,7 @@ SPRIX_URL = "https://egy.app.spx-learning-square.com/login"
 QUREO_URL = "https://qureo.education/"
 DB_FILE = "database.json"
 FREE_TRIAL = 5
-PROXY = "http://185.93.3.140:8080"
+PROXY = "http://41.196.16.228:1976"
 
 COURSES = {
     "java": {"title": "☕ جافا (Java)", "levels": 90, "mode": "qureo",
