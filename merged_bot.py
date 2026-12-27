@@ -16,8 +16,8 @@ except ImportError:
     SELENIUM_OK = False
 
 # ==================== الإعدادات الأساسية ====================
-TOKEN = "ضع_توكن_البوت_الجديد_هنا"
-GEMINI_KEY = "ضع_مفتاح_GEMINI_API_الخاص_بك_هنا"
+TOKEN = "9052387133:AAGYUs5bvZvFILYWqMiFaCdSZToKRolkSoM"
+GEMINI_KEY = "AQ.Ab8RN6KaOQ8HlVnjwDGZNGGna2HFJlZ3GoVGcubdyla5vMUIOA"
 
 OWNER_ID = 5816094514
 CHANNEL_USERNAME = "@BOTQUREO"
